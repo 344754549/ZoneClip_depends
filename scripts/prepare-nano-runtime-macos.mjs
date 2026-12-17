@@ -88,7 +88,7 @@ try {
     writeFileSync(destination, contents, { flag: "wx" });
   }
   for (const library of libraries) {
-    execFileSync("/usr/bin/lipo", ["-verify_arch", "arm64", join(stage, library)], { stdio: "inherit" });
+    execFileSync("/usr/bin/lipo", [join(stage, library), "-verify_arch", "arm64"], { stdio: "inherit" });
   }
   execFileSync("/bin/bash", [signingHelper, stage, "com.zoneclip.nano"], {
     stdio: "inherit",
