@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "prepare:nano-runtime": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-nano-runtime.ps1",
+    "prepare:nano-runtime:macos": "node scripts/prepare-nano-runtime-macos.mjs",
     "prepare:local-ai-runtimes": "node scripts/prepare-local-ai-runtimes.mjs",
     "prepare:local-ai-models": "node scripts/prepare-local-ai-models.mjs",
     "prepare:renderer-base": "node scripts/prepare-renderer-base.mjs"

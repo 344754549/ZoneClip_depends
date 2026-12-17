@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const dependsRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const appRoot = resolve(option("--app-root") ?? join(dependsRoot, "..", "app"));
+const appRoot = resolve(option("--app-root") ?? join(dependsRoot, "..", "..", "app"));
 const version = option("--version")?.trim();
 const outputBase = resolve(option("--output") ?? join(dependsRoot, "release", "local-ai-runtime"));
 const s3Uri = option("--s3-uri")?.replace(/\/$/, "");
@@ -120,10 +120,9 @@ function createMacPackages(component) {
   execFileSync(
     "bash",
     [
-      join(appRoot, "scripts", "macos-sign.sh"),
-      join(stage, executable),
+      join(appRoot, "scripts", "macos-sign-runtime.sh"),
+      stage,
       component === "asr" ? "com.zoneclip.whisper-server" : "com.zoneclip.llama-server",
-      join(appRoot, "src-tauri", "Entitlements.plist"),
     ],
     { stdio: "inherit", env: { ...process.env, ZONECLIP_RELEASE: "1" } },
   );
